@@ -9,7 +9,7 @@ $date = date("d-m-Y");
 
 // Scan the RFID card and get the rfid uid from Arduino UNO
 if (isset($_GET['uid'])) {
-    $user_id_get = $_GET['uid'];
+    $user_id_get = mysqli_real_escape_string($connection, $_GET['uid']);
     // Check that the user exists in database or not 
     $existsSql = "SELECT * FROM `users` WHERE `user_id` = '$user_id_get'";
     $existsResult = mysqli_query($connection, $existsSql);
