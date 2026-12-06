@@ -18,8 +18,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (isset($_POST['admin_user'])) {
         //Check the email and password entered by user is correct or not
-        $sql = "SELECT * FROM `admin-login` WHERE admin_uid='$user_number'";
-        $result = mysqli_query($connection, $sql);
+        $sql = "SELECT * FROM `admin-login` WHERE admin_uid=?";
+        $stmt = mysqli_prepare($connection, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $user_number);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
         $num = mysqli_num_rows($result);
         $fetch_rows = mysqli_fetch_assoc($result);
         if (($num == 1) && password_verify($user_password, $fetch_rows['admin_pass'])) {
@@ -32,8 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     } else {
         //Check the email and password entered by user is correct or not
-        $sql = "SELECT * FROM `users-login` WHERE user_uid='$user_number'";
-        $result = mysqli_query($connection, $sql);
+        $sql = "SELECT * FROM `users-login` WHERE user_uid=?";
+        $stmt = mysqli_prepare($connection, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $user_number);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
         $num = mysqli_num_rows($result);
         $fetch_rows = mysqli_fetch_assoc($result);
         if (($num == 1) && password_verify($user_password, $fetch_rows['user_pass'])) {
